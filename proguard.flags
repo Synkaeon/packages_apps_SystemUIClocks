@@ -27,6 +27,11 @@
 -keepclassmembers class androidx.constraintlayout.widget.ConstraintSet { public *; }
 -keepclassmembers class androidx.constraintlayout.widget.ConstraintSet$* { public *; }
 
+# SystemUI replaces the Compose, log and plugin classes at runtime, see FILTERED_PACKAGES in
+# PluginInstance. The optimizer changes their signatures and moves helper methods of other classes
+# into them, and a clock that calls one of those crashes on the lock screen. Only shrink.
+-dontoptimize
+
 # If we don't keep these compose methods then R8 assumes null return values where it should
 # not, which can NPE at runtime (same rule as the AOSP sample clock).
 -keep !enum androidx.compose.**Scope { *; }
